@@ -230,7 +230,8 @@
   }
   function renderInfo() {
     const k = state.kpi, d = kdef.get(k), m = meta.get(k), box = $("#kpiInfo");
-    const pub = m && m.publication_date ? new Date(m.publication_date) : null;
+    // A date-only string parses as UTC midnight; read it as local midnight so the shown day never shifts.
+    const pub = m && m.publication_date ? new Date(String(m.publication_date).replace(/^(\d{4}-\d{2}-\d{2})$/, "$1T00:00")) : null;
     const next = pub && pub > new Date() ? `<span class="pill">${t("nextUpd", { d: SL.fmtDate(pub) })}</span>` : "";
     box.innerHTML = `<div class="t">${esc(kn(k))} <em>· ${esc(t("koladaName", { t: (m && m.title) || d.title }))}</em></div>` +
       `<p>${esc(d.desc[SL.lang()])}</p>` +

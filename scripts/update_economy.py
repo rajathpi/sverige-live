@@ -139,9 +139,10 @@ def expected_next(updated: str | None, months: int) -> str | None:
     if not updated:
         return None
     d = datetime.fromisoformat(updated.replace("Z", "+00:00")).date()
-    n = add_months(d, months)
-    while n <= date.today():
-        n = add_months(n, months)
+    k = 1
+    while add_months(d, months * k) <= date.today():
+        k += 1
+    n = add_months(d, months * k)
     while n.weekday() >= 5:
         n += timedelta(days=1)
     return n.isoformat()
@@ -162,9 +163,13 @@ def main() -> int:
     S = out["series"]
 
     def guard(name, f):
+        before = set(S)
         try:
             f()
         except Exception as e:  # noqa: BLE001 (keep the other series; record the failure)
+            # Drop what f wrote before failing, so the last good copy below takes its place.
+            for k in set(S) - before:
+                del S[k]
             out["errors"].append(f"{name}: {e}")
             print(f"error: {name}: {e}", file=sys.stderr)
 

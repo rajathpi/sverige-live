@@ -149,10 +149,10 @@
   const disp = (c, k, y) => { const r = DISP.get(st.sector + "|" + c); return r && r[k] && r[k][y] ? r[k][y] : null; };
 
   async function loadBreak(kind, codes, year) {
-    const key = (c) => [kind, st.sector, year, c].join("|");
+    const sector = st.sector, key = (c) => [kind, sector, year, c].join("|");
     const need = codes.filter((c) => !BRK.has(key(c)));
     if (!need.length) return;
-    const T = TABS[kind], w = tabFor(kind, year), cc = T.c[w], sector = st.sector;
+    const T = TABS[kind], w = tabFor(kind, year), cc = T.c[w];
     const cb = cube(await scb(T[w], { Sektor: [sector], Yrke2012: need, Kon: SEXES, [T.dim]: ["*"], ContentsCode: [cc.avg, cc.n], Tid: [String(year)] }));
     const cats = cb.codes(T.dim);
     need.forEach((c) => {
@@ -234,6 +234,11 @@
   }
   function remove(c) { st.sel = st.sel.filter((x) => x !== c); slots.delete(c); changed(); }
   function focus(c) { st.sel = [c, ...st.sel.filter((x) => x !== c)]; changed(); }
+  function ordinal(n) {
+    if (st.lang === "sv") return n + (n % 10 <= 2 && n % 10 > 0 && Math.floor(n / 10) % 10 !== 1 ? ":a" : ":e");
+    const s = ["th", "st", "nd", "rd"], v = n % 100;
+    return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
   function hint(s) { const el = $("#hint"); el.textContent = s; clearTimeout(hint.t); hint.t = setTimeout(() => (el.textContent = ""), 3500); }
 
   function renderChips() {
@@ -289,7 +294,7 @@
     let lang = p.get("lang"); try { lang = lang || localStorage.getItem("slLang") || localStorage.getItem("lonLang"); } catch (e) { /* ignore */ }
     if (lang === "sv" || lang === "en") st.lang = lang;
     const o = (p.get("o") || "").split(",").filter((c) => /^\d{4}$/.test(c) && META.occ.en[c] && !NOT_OCC.has(c));
-    st.sel = (o.length ? o : DEFAULT_SEL).slice(0, MAXSEL);
+    st.sel = [...new Set(o.length ? o : DEFAULT_SEL)].slice(0, MAXSEL);
     st.sel.forEach(setSlot);
     if (META.sec.en.some((x) => x[0] === p.get("s"))) st.sector = p.get("s");
     if (SEXES.includes(p.get("k"))) st.sex = p.get("k");
@@ -354,7 +359,6 @@
       const b = e.target.closest("[data-add]"); if (!b) return;
       const c = b.dataset.add;
       if (st.sel.includes(c)) remove(c); else add(c);
-      $("#browser").querySelectorAll(`[data-add="${c}"]`).forEach((x) => x.classList.toggle("on", st.sel.includes(c)));
     });
     $("#copyLink").addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(location.href); hint(t("copied")); } catch (e) { prompt("", location.href); }
@@ -390,6 +394,7 @@
   async function changed(reloadAll) {
     const my = ++tok;
     writeURL(); renderChips();
+    $("#browser").querySelectorAll("[data-add]").forEach((x) => x.classList.toggle("on", st.sel.includes(x.dataset.add)));
     if (!$("#browser").hidden && reloadAll) renderBrowser();
     const codes = [...st.sel, ALL];
     try {
@@ -506,7 +511,7 @@
       if (!p) txt = t("noSpread");
       else if (p.below) { txt = t("below"); bar = 5; }
       else if (p.above) { txt = t("above"); bar = 95; }
-      else { const pr = Math.round(p.p); txt = t("pctl", { p: pr }) + " · " + t("earnMore", { p: pr }); bar = pr; }
+      else { const pr = Math.round(p.p); txt = t("pctl", { p: ordinal(pr) }) + " · " + t("earnMore", { p: pr }); bar = pr; }
       return `<li style="--sc:${colOf(c)}"><span class="nm"><i></i>${esc(occName(c))}</span><span class="pbar"><b style="width:${bar}%"></b></span><span class="pt">${esc(txt)}</span></li>`;
     }).join("") + "</ul>";
   }
@@ -686,7 +691,7 @@
   }
   function li(r, i, max) {
     const on = st.sel.includes(r.c);
-    return `<li data-add="${r.c}" tabindex="0" class="${on ? "on" : ""}" style="--w:${Math.max(2, Math.abs(r.v) / max * 100)}%;${on ? "--sc:" + colOf(r.c) : ""}"><span class="rk">${i + 1}</span><span class="nm">${esc(occName(r.c))} <small>${r.c}</small></span><span class="vv">${esc(r.txt)}</span></li>`;
+    return `<li data-add="${r.c}" tabindex="0" class="${on ? "on" : ""}" style="--w:${Math.max(2, r.v / max * 100)}%;${on ? "--sc:" + colOf(r.c) : ""}"><span class="rk">${i + 1}</span><span class="nm">${esc(occName(r.c))} <small>${r.c}</small></span><span class="vv">${esc(r.txt)}</span></li>`;
   }
   function drawBoard() {
     const el = $("#lb"), board = LB.get(st.sector + "|" + st.year);
@@ -703,7 +708,7 @@
     if (!board) { el.innerHTML = `<li class="loading">${esc(t("loading"))}</li>`; return; }
     let pre = c.slice(0, 3), group = META.grp[st.lang][pre] || META.grp.en[pre];
     let rows = [...board].filter(([k, r]) => k.startsWith(pre) && !NOT_OCC.has(k) && isNum(r.med));
-    if (rows.length < 4) { pre = c.slice(0, 2); rows = [...board].filter(([k, r]) => k.startsWith(pre) && !NOT_OCC.has(k) && isNum(r.med)); group = group || FIELDS[c[0]][st.lang]; }
+    if (rows.length < 4) { pre = c.slice(0, 2); rows = [...board].filter(([k, r]) => k.startsWith(pre) && !NOT_OCC.has(k) && isNum(r.med)); group = FIELDS[c[0]][st.lang]; }
     $("#relSub").textContent = t("relSub", { group: group || pre, year: st.year });
     rows = rows.map(([k, r]) => ({ c: k, ...r, v: r.med, txt: kr(r.med) })).sort((a, b) => b.v - a.v);
     if (!rows.length) { el.innerHTML = `<li class="empty">${esc(t("empty"))}</li>`; return; }
