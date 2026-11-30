@@ -507,7 +507,17 @@
     if (!isFinite(t)) return null;
     const parts = String(e.name || "").split(", ");
     const place = parts.length > 1 ? parts[parts.length - 1] : (e.location && e.location.name) || "";
-    return { id: e.id, t, type: e.type || "Övrigt", place, when: parts[0] || "", summary: e.summary || "", url: e.url ? "https://polisen.se" + e.url : "https://polisen.se/aktuellt/handelser/" };
+    return { id: e.id, t: eventTime(parts[0], +m[1].slice(0, 4), m[5]) || t, type: e.type || "Övrigt", place, when: parts[0] || "", summary: e.summary || "", url: e.url ? "https://polisen.se" + e.url : "https://polisen.se/aktuellt/handelser/" };
+  }
+  // datetime is when Polisen published the report; the event's own time leads the title ("26 november 15.04").
+  const MONTHS = ["januari", "februari", "mars", "april", "maj", "juni", "juli", "augusti", "september", "oktober", "november", "december"];
+  function eventTime(head, year, offset) {
+    const w = /^(\d{1,2}) ([a-zåäö]+) (\d{1,2})[.:](\d{2})\b/i.exec(head), mon = w ? MONTHS.indexOf(w[2].toLowerCase()) + 1 : 0;
+    if (!mon) return null;
+    const at = (y) => Date.parse(`${y}-${f2(mon)}-${f2(w[1])}T${f2(w[3])}:${w[4]}:00${offset}`);
+    const t = at(year);
+    // A report published in early January can describe an event from late December.
+    return isFinite(t) ? (t > Date.now() + 864e5 ? at(year - 1) : t) : null;
   }
   async function loadPolice() {
     const raw = await SL.fetchJSON("https://polisen.se/api/events?locationname=G%C3%B6teborg", { timeout: 20000 });

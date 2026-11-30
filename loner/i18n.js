@@ -17,10 +17,10 @@ window.LON_TEXT = {
     standT: "Where do you stand?", standSub: "Type a monthly salary before tax, in kronor. It stays in your browser.",
     standNote: "Estimated by drawing straight lines between the published percentiles (10, 25, 50, 75, 90).",
     standEmpty: "Your position among the selected occupations shows up here.",
-    below: "below the 10th percentile", above: "above the 90th percentile", pctl: "about the {p}th percentile",
+    below: "below the 10th percentile", above: "above the 90th percentile", pctl: "about the {p} percentile",
     earnMore: "You earn more than about {p} % of them.", noSpread: "no spread published",
     trendT: "Over time", trendSub: "{meas}, {sex}, {sector}, monthly kronor.",
-    mMed: "Median", mAvg: "Average", proj: "Show forecast", idx: "Index, 2014 = 100",
+    mMed: "Median", mAvg: "Average", proj: "Show forecast", idx: "Index, first year = 100",
     trendNote: "Dashed lines carry each occupation's average yearly change over its last five years forward. That is a guess, not a statistic. In 2018 municipalities and regions recoded some jobs, so occupations common there can jump that year.",
     trendNoteFc: "Dashed lines are a forecast that follows national pay growth. Tested on {a}–{b}, it was off by {m1} % one year ahead and {m3} % three years ahead (the old five-year projection: {n1} %), and the shaded band held about {cov} in 10 real outcomes. Other sectors and measures show the simple projection. In 2018 municipalities and regions recoded some jobs, so occupations common there can jump that year.",
     toNetto: "What is that after tax?", toEco: "How does this compare with inflation?", toKom: "Compare kommuner",
@@ -62,10 +62,10 @@ window.LON_TEXT = {
     standT: "Var hamnar du?", standSub: "Skriv en månadslön före skatt i kronor. Den stannar i din webbläsare.",
     standNote: "Uppskattat med raka linjer mellan de publicerade percentilerna (10, 25, 50, 75, 90).",
     standEmpty: "Här syns var du hamnar bland de valda yrkena.",
-    below: "under 10:e percentilen", above: "över 90:e percentilen", pctl: "ungefär {p}:e percentilen",
+    below: "under 10:e percentilen", above: "över 90:e percentilen", pctl: "ungefär {p} percentilen",
     earnMore: "Du tjänar mer än ungefär {p} % av dem.", noSpread: "ingen spridning publicerad",
     trendT: "Över tid", trendSub: "{meas}, {sex}, {sector}, kronor i månaden.",
-    mMed: "Median", mAvg: "Medel", proj: "Visa prognos", idx: "Index, 2014 = 100",
+    mMed: "Median", mAvg: "Medel", proj: "Visa prognos", idx: "Index, första året = 100",
     trendNote: "Streckade linjer skriver fram varje yrkes genomsnittliga årliga förändring de senaste fem åren. Det är en gissning, ingen statistik. 2018 kodade kommuner och regioner om vissa tjänster, så yrken som är vanliga där kan hoppa det året.",
     trendNoteFc: "Streckade linjer är en prognos som följer lönerna i hela landet. Testad på {a}–{b} slog den fel med {m1} % ett år framåt och {m3} % tre år framåt (den gamla femårsframskrivningen: {n1} %), och det skuggade bandet rymde ungefär {cov} av 10 verkliga utfall. Andra sektorer och mått visar den enkla framskrivningen. 2018 kodade kommuner och regioner om vissa tjänster, så yrken som är vanliga där kan hoppa det året.",
     toNetto: "Vad blir det efter skatt?", toEco: "Hur står det sig mot inflationen?", toKom: "Jämför kommuner",
@@ -177,7 +177,7 @@ window.LON_GUIDE = {
 <li><b>Solid lines and dots</b> are measured pay.</li>
 <li><b>Dashed lines</b> are a forecast three years ahead. For the median in all sectors it comes from a model tested on past years, with a shaded band for the first job: about 8 in 10 real outcomes landed inside it. Elsewhere it simply carries the last five years forward.</li>
 <li><b>The shaded band</b> (first job, median only) is the middle half of earners.</li>
-<li><b>Index, 2014 = 100</b> sets every job to 100 in its first year, so you compare growth rather than level.</li>
+<li><b>Index, first year = 100</b> sets every job to 100 in its first year, so you compare growth rather than level.</li>
 </ul>` },
         { id: "gender", h: "Women and men", html: `
 <p>The median pay of women and men in each job. The orange dot is women, the teal dot is men, and the number on the right is women's pay as a share of men's.</p>` },
@@ -209,7 +209,7 @@ window.LON_GUIDE = {
 <dt>Women's pay as a share of men's</dt><dd>Women's median divided by men's median, as a percentage, for the same job, sector and year. 100 % is equal.</dd>
 <dt>Change per year</dt><dd>The average yearly change in the median over the last five years with data.</dd>
 <dt>Forecast</dt><dd>The dashed line. It follows national pay growth, because Swedish pay moves together through the wage agreements, and expects part of an unusual one-year jump to even out. It was chosen and checked by forecasting past years and comparing with what SCB later published.</dd>
-<dt>Index, 2014 = 100</dt><dd>Every line is rescaled to 100 in its first year. 112 means 12 % higher than then.</dd>
+<dt>Index, first year = 100</dt><dd>Every line is rescaled to 100 in its first year. 112 means 12 % higher than then.</dd>
 <dt>Employees</dt><dd>The number of employees in the job. SCB rounds these figures.</dd>
 <dt>Not published</dt><dd>SCB leaves out a figure when it rests on too few people.</dd>
 <dt>Regions</dt><dd>The 8 NUTS 2 regions, Sweden's statistical regions: Stockholm, East-Central Sweden, Småland and the islands, South Sweden, West Sweden, North-Central Sweden, Central Norrland and Upper Norrland.</dd>
@@ -279,7 +279,7 @@ window.LON_GUIDE = {
 <li><b>Hela linjer och punkter</b> är uppmätta löner.</li>
 <li><b>Streckade linjer</b> är en prognos tre år framåt. För medianen i samtliga sektorer kommer den från en modell som testats på tidigare år, med ett skuggat band för det första yrket: ungefär 8 av 10 verkliga utfall hamnade inom det. I övrigt förlängs de senaste fem åren.</li>
 <li><b>Det skuggade bandet</b> (första yrket, bara median) är den mittersta hälften av löntagarna.</li>
-<li><b>Index, 2014 = 100</b> sätter alla yrken till 100 första året, så att du jämför ökning och inte nivå.</li>
+<li><b>Index, första året = 100</b> sätter alla yrken till 100 första året, så att du jämför ökning och inte nivå.</li>
 </ul>` },
         { id: "gender", h: "Kvinnor och män", html: `
 <p>Medianlönen för kvinnor och män i varje yrke. Den orange pricken är kvinnor, den turkosa är män, och siffran till höger är kvinnors lön som andel av mäns.</p>` },
@@ -311,7 +311,7 @@ window.LON_GUIDE = {
 <dt>Kvinnors lön som andel av mäns</dt><dd>Kvinnors medianlön delad med mäns medianlön, i procent, för samma yrke, sektor och år. 100 % är lika.</dd>
 <dt>Förändring per år</dt><dd>Den genomsnittliga årliga förändringen i medianlönen över de fem senaste åren med data.</dd>
 <dt>Prognos</dt><dd>Den streckade linjen. Den följer lönerna i hela landet, eftersom svenska löner rör sig tillsammans genom avtalen, och räknar med att en del av ett ovanligt hopp ett enskilt år jämnar ut sig. Den valdes och kontrollerades genom att förutsäga tidigare år och jämföra med vad SCB sedan publicerade.</dd>
-<dt>Index, 2014 = 100</dt><dd>Varje linje skalas om till 100 första året. 112 betyder 12 % högre än då.</dd>
+<dt>Index, första året = 100</dt><dd>Varje linje skalas om till 100 första året. 112 betyder 12 % högre än då.</dd>
 <dt>Anställda</dt><dd>Antalet anställda i yrket. SCB avrundar siffrorna.</dd>
 <dt>Ej publicerat</dt><dd>SCB utelämnar en siffra när den bygger på för få personer.</dd>
 <dt>Regioner</dt><dd>De 8 NUTS 2-regionerna, Sveriges statistiska regioner: Stockholm, Östra Mellansverige, Småland med öarna, Sydsverige, Västsverige, Norra Mellansverige, Mellersta Norrland och Övre Norrland.</dd>

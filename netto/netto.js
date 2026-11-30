@@ -155,7 +155,7 @@
     $("#kq").placeholder = t("kPh");
     $("#zin").setAttribute("aria-label", t("zin")); $("#zout").setAttribute("aria-label", t("zout")); $("#zreset").setAttribute("aria-label", t("zreset"));
     $("#methods").innerHTML = ["m1", "m2", "m3", "m4", "m5", "m6"].map((k) => `<p>${t(k)}</p>`).join("");
-    if (ready) { setStatus(); churchHint(); }
+    if (ready) { if ($("#ansErr").hidden) setStatus(); churchHint(); }
   }
   function setStatus() { SL.setStatus($("#status"), "ok", t("status")); }
   function churchHint() {
@@ -166,7 +166,7 @@
     $("#sal").value = st.sal ? kr(st.sal) : "";
     $("#kq").value = nm(st.k);
     $("#church").checked = st.church;
-    document.querySelectorAll("#ageSeg button").forEach((b) => b.classList.toggle("on", (b.dataset.a === "o") === st.old));
+    document.querySelectorAll("#ageSeg button").forEach((b) => { const on = (b.dataset.a === "o") === st.old; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     churchHint();
   }
 
@@ -213,12 +213,13 @@
     $("#ageSeg").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b) return;
       st.old = b.dataset.a === "o";
-      document.querySelectorAll("#ageSeg button").forEach((x) => x.classList.toggle("on", x === b));
+      document.querySelectorAll("#ageSeg button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
       update();
     });
     addEventListener("sl:lang", () => { applyLang(); syncControls(); render(); });
     $("#copyLink").addEventListener("click", async (e) => {
       const btn = e.currentTarget;
+      writeURL();
       try { await navigator.clipboard.writeText(location.href); btn.textContent = t("copied"); } catch (err) { prompt("", location.href); }
       setTimeout(() => (btn.textContent = t("copy")), 2200);
     });
@@ -305,7 +306,7 @@
   function buildMap() {
     const box = $("#map"), w = box.clientWidth, h = box.clientHeight;
     if (!w || !h || !geo.fc) return false;
-    M.w = w; M.h = h; M.built = true;
+    M.w = w; M.h = h; M.k = 1; M.built = true;
     box.innerHTML = "";
     const svg = d3.select(box).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", t("mapLabel"));
     M.svg = svg;
