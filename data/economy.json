@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T17:59:49Z",
+ "generated": "2026-12-17T14:25:03Z",
  "series": {
   "cpif": {
    "label": "Inflation, CPIF",
@@ -8504,9 +8504,9 @@
    "label": "Policy rate",
    "unit": "%",
    "freq": "D",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "latest": [
-    "2026-12-16",
+    "2026-12-17",
     2
    ],
    "monthly": [
@@ -10093,13 +10093,11 @@
      2
     ]
    ],
-   "next": "2026-12-16",
+   "next": null,
    "nextExpected": false,
    "source": "Sveriges Riksbank, policy rate (SECBREPOEFF)",
    "url": "https://www.riksbank.se/en-gb/statistics/interest-rates-and-exchange-rates/policy-rate-deposit-and-lending-rate/",
-   "decisions": [
-    "2026-12-16"
-   ]
+   "decisions": []
   },
   "eursek": {
    "label": "EUR/SEK",
@@ -10107,10 +10105,6 @@
    "freq": "D",
    "updated": "2026-12-16",
    "points": [
-    [
-     "2024-10-07",
-     11.366
-    ],
     [
      "2024-10-08",
      11.349
