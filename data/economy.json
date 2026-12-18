@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T14:25:03Z",
+ "generated": "2026-12-18T13:57:05Z",
  "series": {
   "cpif": {
    "label": "Inflation, CPIF",
@@ -2614,8 +2614,8 @@
    "label": "Unemployment rate",
    "unit": "%",
    "freq": "M",
-   "updated": "2026-11-20T07:00:00Z",
-   "next": "2026-12-21",
+   "updated": "2026-12-18T07:00:00Z",
+   "next": "2027-01-18",
    "nextExpected": true,
    "source": "SCB, Labour Force Survey, 15–74, seasonally adjusted (TAB6387)",
    "url": "https://www.scb.se/en/finding-statistics/statistics-by-subject-area/labour-market/labour-force-surveys/labour-force-surveys-lfs/",
@@ -3859,6 +3859,10 @@
     [
      "2026-10",
      8.2
+    ],
+    [
+     "2026-11",
+     8.6
     ]
    ],
    "trend": [
@@ -5101,6 +5105,10 @@
     [
      "2026-10",
      8.6
+    ],
+    [
+     "2026-11",
+     8.5
     ]
    ]
   },
@@ -8504,9 +8512,9 @@
    "label": "Policy rate",
    "unit": "%",
    "freq": "D",
-   "updated": "2026-12-17",
+   "updated": "2026-12-18",
    "latest": [
-    "2026-12-17",
+    "2026-12-18",
     2
    ],
    "monthly": [
@@ -10103,12 +10111,8 @@
    "label": "EUR/SEK",
    "unit": "SEK",
    "freq": "D",
-   "updated": "2026-12-16",
+   "updated": "2026-12-17",
    "points": [
-    [
-     "2024-10-08",
-     11.349
-    ],
     [
      "2024-10-09",
      11.362
@@ -12300,6 +12304,10 @@
     [
      "2026-12-16",
      11.3685
+    ],
+    [
+     "2026-12-17",
+     11.3355
     ]
    ],
    "next": null,
