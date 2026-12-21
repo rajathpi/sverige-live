@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T18:58:04Z",
+ "generated": "2026-12-21T16:54:45Z",
  "series": {
   "cpif": {
    "label": "Inflation, CPIF",
@@ -8512,9 +8512,9 @@
    "label": "Policy rate",
    "unit": "%",
    "freq": "D",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "latest": [
-    "2026-12-18",
+    "2026-12-21",
     2
    ],
    "monthly": [
@@ -10111,20 +10111,8 @@
    "label": "EUR/SEK",
    "unit": "SEK",
    "freq": "D",
-   "updated": "2026-12-18",
+   "updated": "2026-12-21",
    "points": [
-    [
-     "2024-10-09",
-     11.362
-    ],
-    [
-     "2024-10-10",
-     11.3655
-    ],
-    [
-     "2024-10-11",
-     11.354
-    ],
     [
      "2024-10-14",
      11.3735
@@ -12312,6 +12300,10 @@
     [
      "2026-12-18",
      11.283
+    ],
+    [
+     "2026-12-21",
+     11.2465
     ]
    ],
    "next": null,
@@ -13618,7 +13610,7 @@
    "source": "Konjunkturinstitutet, Barometerindikatorn",
    "freq": "M",
    "updated": "2026-11-20T20:49:26Z",
-   "next": "2026-12-21",
+   "next": "2027-01-20",
    "nextExpected": true,
    "url": "https://www.konj.se/english/publications/economic-tendency-survey.html"
   },
@@ -14922,7 +14914,7 @@
    "source": "Konjunkturinstitutet, Konfidensindikator hushåll",
    "freq": "M",
    "updated": "2026-11-20T20:49:26Z",
-   "next": "2026-12-21",
+   "next": "2027-01-20",
    "nextExpected": true,
    "url": "https://www.konj.se/english/publications/economic-tendency-survey.html"
   }
