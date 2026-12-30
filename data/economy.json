@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T15:49:25Z",
+ "generated": "2026-12-30T15:14:58Z",
  "series": {
   "cpif": {
    "label": "Inflation, CPIF",
@@ -8512,9 +8512,9 @@
    "label": "Policy rate",
    "unit": "%",
    "freq": "D",
-   "updated": "2026-12-29",
+   "updated": "2026-12-30",
    "latest": [
-    "2026-12-29",
+    "2026-12-30",
     2
    ],
    "monthly": [
